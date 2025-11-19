@@ -1,0 +1,105 @@
+{
+  "name": "ai-clickbait-detector",
+  "version": "1.0.0",
+  "description": "Production-ready AI-powered clickbait detector for Windows 11",
+  "main": "dist/electron/main.js",
+  "author": "AI Clickbait Detector Team",
+  "license": "MIT",
+  "scripts": {
+    "start": "cross-env NODE_ENV=development electron .",
+    "dev": "concurrently \"npm run dev:react\" \"npm run dev:electron\"",
+    "dev:react": "vite",
+    "dev:electron": "cross-env NODE_ENV=development electron .",
+    "build": "npm run build:react && npm run build:electron && npm run build:preload",
+    "build:react": "tsc && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:preload": "node build-preload.js",
+    "postinstall": "node create-icons.js",
+    "package": "electron-builder --win --x64",
+    "package:dir": "electron-builder --win --x64 --dir",
+    "dist": "npm run build && npm run package",
+    "clean": "rimraf dist release",
+    "test": "jest",
+    "lint": "eslint src --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.15.0",
+    "@tensorflow/tfjs-node": "^4.15.0",
+    "electron-log": "^5.0.1",
+    "electron-store": "^8.1.0",
+    "electron-updater": "^6.1.7",
+    "natural": "^6.10.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sentiment": "^5.0.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.6",
+    "@types/react": "^18.2.46",
+    "@types/react-dom": "^18.2.18",
+    "@types/uuid": "^9.0.7",
+    "@typescript-eslint/eslint-plugin": "^6.17.0",
+    "@typescript-eslint/parser": "^6.17.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "esbuild": "^0.19.11",
+    "eslint": "^8.56.0",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10",
+    "vite-plugin-electron": "^0.28.1"
+  },
+  "build": {
+    "appId": "com.aiclickbaitdetector.app",
+    "productName": "AI Clickbait Detector",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "requestedExecutionLevel": "asInvoker",
+      "signingHashAlgorithms": [
+        "sha256"
+      ],
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI Clickbait Detector"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "coco11211",
+      "repo": "ai-clickbait-detector"
+    }
+  }
+}
